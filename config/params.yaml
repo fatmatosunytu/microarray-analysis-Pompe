@@ -7,3 +7,5 @@ plots:
   volcano_topn: 20
 enrichment:
   ontologies: ["BP", "CC", "MF"]
+multimir:
+  enabled: true

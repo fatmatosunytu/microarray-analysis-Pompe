@@ -4,26 +4,26 @@ channels:
   - bioconda
 dependencies:
   - r-base=4.3
+  - r-ggplot2
+  - r-ggrepel
+  - r-pheatmap
+  - r-gridextra
+  - r-dplyr
+  - r-tidyr
+  - r-data.table
+  - r-jsonlite
+  - r-umap
+  - r-yaml
   - bioconductor-affy
   - bioconductor-limma
+  - bioconductor-biobase
+  - bioconductor-annotationdbi
   - bioconductor-hgu133plus2.db
   - bioconductor-clusterprofiler
   - bioconductor-org.hs.eg.db
-  - bioconductor-multimir
-  - bioconductor-stringdb
   - bioconductor-enrichplot
   - bioconductor-dose
   - bioconductor-gosemsim
-  - r-data.table
-  - r-ggplot2
-  - r-dplyr
-  - r-tidyr
-  - r-jsonlite
-  - r-ggrepel
-  - r-umap
-  - r-tidygraph
-  - r-rdgidb
-
-  - pip
-- pip:
-  - pre-commit
+  - bioconductor-multimir
+  - pip:
+      - pre-commit

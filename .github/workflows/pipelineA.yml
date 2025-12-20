@@ -10,15 +10,32 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
+        with:
+          lfs: true
 
-      - name: Set up Git LFS
-        run: git lfs install --local
+      - name: Set up conda environment
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          environment-file: environment/environment.yml
+          activate-environment: pompe
+          auto-activate-base: false
+          miniforge-version: latest
 
-      - name: Pull LFS objects
-        run: git lfs pull
+      - name: Validate configuration
+        shell: bash -l {0}
+        run: |
+          conda activate pompe
+          python tools/validate_config.py
 
-      - name: Verify LFS files
-        run: git lfs ls-files --name-only
-
-      - name: Run analysis
-        run: Rscript microarray_analysis_pompe.R
+      - name: Run analysis (CI-safe)
+        shell: bash -l {0}
+        env:
+          SKIP_MULTIMIR: "1"
+          RESULTS_DIR: results
+        run: |
+          conda activate pompe
+          if compgen -G "metadata/*.CEL" > /dev/null; then
+            Rscript microarray_analysis_pompe.R
+          else
+            echo "No CEL files found under metadata/. Skipping pipeline run in CI."
+          fi
